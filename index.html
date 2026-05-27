@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Inventario</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-card">
+    <h1>Sistema</h1>
+    <p>Gestión de Inventario</p>
+    <div class="field">
+      <label>Usuario</label>
+      <input type="text" id="login-user" placeholder="tu_usuario" />
+    </div>
+    <div class="field">
+      <label>Contraseña</label>
+      <input type="password" id="login-pass" placeholder="••••••••" />
+    </div>
+    <button class="btn-primary" onclick="login()">Ingresar →</button>
+    <p class="error-msg" id="login-error">Credenciales incorrectas</p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <span class="logo">▸ Inventario</span>
+    <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+  </header>
+
+  <main>
+    <!-- Stats -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="label">Productos</div>
+        <div class="value" id="stat-productos">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Categorías</div>
+        <div class="value" id="stat-categorias">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Más caro</div>
+        <div class="value" style="font-size:14px;padding-top:6px" id="stat-caro">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="label">Más barato</div>
+        <div class="value" style="font-size:14px;padding-top:6px" id="stat-barato">—</div>
+      </div>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <h2>Productos</h2>
+      <button class="btn-new" onclick="openModal()">+ Nuevo producto</button>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock min</th>
+            <th>Stock max</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-productos">
+          <tr><td colspan="8" class="empty-state">Cargando...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h3 id="modal-title">Nuevo producto</h3>
+    <input type="hidden" id="producto-id" />
+    <div class="form-grid">
+      <div class="field full">
+        <label>Nombre</label>
+        <input type="text" id="f-nombre" />
+      </div>
+      <div class="field full">
+        <label>Descripción</label>
+        <input type="text" id="f-descripcion" />
+      </div>
+      <div class="field">
+        <label>Marca</label>
+        <input type="text" id="f-marca" />
+      </div>
+      <div class="field">
+        <label>Precio</label>
+        <input type="number" id="f-precio" step="0.01" />
+      </div>
+      <div class="field">
+        <label>Stock mínimo</label>
+        <input type="number" id="f-min" />
+      </div>
+      <div class="field">
+        <label>Stock máximo</label>
+        <input type="number" id="f-max" />
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+      <button class="btn-save" onclick="guardarProducto()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
